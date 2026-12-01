@@ -30,6 +30,13 @@
   <h2>Why it asks you to sign in with Google</h2>
   <p>You sign in with Google so [APP NAME] can [plain-language reason, e.g. "know who you are and save your settings"]. [APP NAME] requests access to only the Google data it needs: [list each scope in plain words, e.g. "your name and email address"]. See the <a href="privacy.html">Privacy Policy</a> for exactly how that data is used, stored, and shared.</p>
 
+  <h2>Sign in</h2>
+  <div class="signin">
+    <div id="signin-button"></div>
+    <button id="signout-button" class="link" type="button" hidden>Sign out</button>
+    <p id="signin-status" role="status" aria-live="polite"></p>
+  </div>
+
   <div class="note">
     <strong>Your control.</strong> You can revoke [APP NAME]'s access at any time in your <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.
   </div>
@@ -38,5 +45,7 @@
   <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
   <p>&copy; 2026 [YOUR NAME OR ORGANIZATION]. Contact: <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a></p>
 </footer>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="signin.js"></script>
 </body>
 </html>

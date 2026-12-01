@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signing in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">[APP NAME]</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+</header>
+<main>
+  <h1>Signing in</h1>
+  <p id="result" role="status" aria-live="polite">Finishing sign-in…</p>
+  <p><a href="index.html">Back to the home page</a></p>
+</main>
+<script>
+// Landing page for Google's redirect flow (https://taurencesalter.me/callback.html).
+(function () {
+  var raw = window.location.hash ? window.location.hash.slice(1) : window.location.search.slice(1);
+  var params = new URLSearchParams(raw);
+  var out = document.getElementById("result");
+  // Remove tokens and codes from the address bar and browser history.
+  window.history.replaceState(null, "", window.location.pathname);
+  if (params.get("error")) {
+    out.textContent = "Sign-in was not completed (" + params.get("error") + "). You can go back and try again.";
+  } else if (params.get("access_token") || params.get("code")) {
+    out.textContent = "Sign-in complete. You can return to the home page.";
+  } else {
+    out.textContent = "No sign-in information was found. Start from the home page.";
+  }
+})();
+</script>
+</body>
+</html>
